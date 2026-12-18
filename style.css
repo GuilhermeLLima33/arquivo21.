@@ -1,0 +1,696 @@
+/* ==========================================================================
+   PALETA DE CORES: FUNDO PASTEL SUAVE + DETALHES EM VERMELHO ROMÂNTICO
+   ========================================================================== */
+:root {
+  --bg-pastel: #FDF6F5;          /* Fundo pastel rosado/creme muito suave */
+  --bg-pastel-alt: #F9EBE9;      /* Variação pastel para seções/cards */
+  --card-surface: #FFFFFF;       /* Branco puro para destacar fotos e textos */
+  --red-primary: #C82333;        /* Vermelho principal elegante */
+  --red-deep: #8E1622;           /* Vermelho escuro para títulos e ênfase */
+  --red-soft: #FADBD8;           /* Vermelho pastel claro para fundos de tags */
+  --red-border: #F1B0B7;         /* Borda delicada avermelhada */
+  --text-main: #3A2628;          /* Marrom/vinho escuro (leitura mais suave que preto) */
+  --text-muted: #7A5C5F;         /* Texto secundário */
+  --shadow-soft: 0 10px 25px -5px rgba(200, 35, 51, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-pastel);
+  color: var(--text-main);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  max-width: 480px; /* Simula experiência app-like mesmo se aberto em tela maior */
+  margin: 0 auto;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.04);
+  min-height: 100vh;
+}
+
+body.splash-active {
+  overflow: hidden;
+}
+
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 24px;
+  text-align: center;
+  background: linear-gradient(180deg, #FBE4E2 0%, var(--bg-pastel) 100%);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.04);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.splash-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.splash-heart {
+  margin-bottom: 12px;
+  font-size: 4rem;
+  line-height: 1;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.splash-title {
+  margin-bottom: 8px;
+  color: var(--red-deep);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 8vw, 2.8rem);
+  line-height: 1.1;
+}
+
+.splash-subtitle {
+  margin-bottom: 28px;
+  color: var(--red-primary);
+  font-size: 0.95rem;
+}
+
+.splash-progress {
+  width: min(220px, 70vw);
+  height: 5px;
+  overflow: hidden;
+  background: var(--red-soft);
+  border-radius: 999px;
+}
+
+.splash-progress-fill {
+  width: 0;
+  height: 100%;
+  background: var(--red-primary);
+  border-radius: inherit;
+  animation: progress-fill 3s linear forwards;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+@keyframes progress-fill {
+  to { width: 100%; }
+}
+
+/* ==========================================================================
+   CABECALHO & HERO (TELA INICIAL)
+   ========================================================================== */
+.hero {
+  padding: 44px 24px 36px;
+  text-align: center;
+  background: linear-gradient(180deg, #FBE4E2 0%, var(--bg-pastel) 100%);
+  position: relative;
+}
+
+.badge {
+  display: inline-block;
+  background-color: var(--red-soft);
+  color: var(--red-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--red-border);
+  margin-bottom: 16px;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  line-height: 1.15;
+  color: var(--red-deep);
+  margin-bottom: 10px;
+}
+
+.hero-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  max-width: 320px;
+  margin: 0 auto 28px;
+}
+
+/* ==========================================================================
+   CONTADOR DE TEMPO JUNTOS
+   ========================================================================== */
+.counter-card {
+  background: var(--card-surface);
+  border: 1px solid var(--red-border);
+  border-radius: 24px;
+  padding: 20px 16px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 12px;
+}
+
+.counter-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--red-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 12px;
+}
+
+.counter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.time-box {
+  background: var(--bg-pastel);
+  border-radius: 14px;
+  padding: 10px 4px;
+  border: 1px solid rgba(200, 35, 51, 0.12);
+}
+
+.time-number {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--red-primary);
+  line-height: 1;
+}
+
+.time-unit {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-top: 4px;
+  display: block;
+}
+
+.seconds-bar {
+  margin-top: 12px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.seconds-bar strong {
+  color: var(--red-primary);
+}
+
+.scroll-hint {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--red-primary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-6px); }
+  60% { transform: translateY(-3px); }
+}
+
+/* ==========================================================================
+   SEÇÕES GERAIS
+   ========================================================================== */
+.section {
+  padding: 36px 20px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.section-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--red-primary);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  color: var(--red-deep);
+  margin-top: 4px;
+}
+
+.section-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   LINHA DO TEMPO (FOTOS E DESCRIÇÕES)
+   ========================================================================== */
+.timeline {
+  position: relative;
+  padding-left: 24px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--red-primary) 0%, var(--red-border) 100%);
+  border-radius: 2px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 32px;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -24px;
+  top: 18px;
+  width: 16px;
+  height: 16px;
+  background-color: var(--red-primary);
+  border: 3px solid var(--bg-pastel);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--red-primary);
+  z-index: 2;
+}
+
+.memory-card {
+  background: var(--card-surface);
+  border-radius: 22px;
+  padding: 16px;
+  border: 1px solid var(--red-border);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease;
+}
+
+.memory-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 8px;
+}
+
+.memory-date {
+  background: var(--red-soft);
+  color: var(--red-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.memory-place {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.photo-carousel {
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.photo-viewer {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background-color: var(--bg-pastel-alt);
+}
+
+.photo-track {
+  display: flex;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+}
+
+.photo-track::-webkit-scrollbar {
+  display: none;
+}
+
+.photo-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  scroll-snap-align: start;
+}
+
+.photo-slide--moment-3-photo-1,
+.photo-slide--moment-4-photo-1 {
+  object-position: center 65%;
+}
+
+.photo-arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  padding: 0;
+  color: var(--red-deep);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(80, 20, 30, 0.14);
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.photo-arrow svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.photo-arrow:hover:not(:disabled) {
+  background: #fff;
+}
+
+.photo-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.photo-arrow:focus-visible,
+.photo-indicator:focus-visible {
+  outline: 2px solid var(--red-primary);
+  outline-offset: 3px;
+}
+
+.photo-prev {
+  left: 10px;
+}
+
+.photo-next {
+  right: 10px;
+}
+
+.photo-indicators {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+}
+
+.photo-indicator {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  background: var(--red-border);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.photo-indicator[aria-current="true"] {
+  width: 20px;
+  background: var(--red-primary);
+}
+
+.memory-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--red-deep);
+  margin-bottom: 6px;
+}
+
+.memory-text {
+  font-size: 0.9rem;
+  color: var(--text-main);
+  line-height: 1.55;
+  min-height: 44px;
+}
+
+/* ==========================================================================
+   CARROSSEL DE MOTIVOS PELOS QUAIS TE AMO
+   ========================================================================== */
+.reasons-carousel {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px 4px 16px;
+  scrollbar-width: none;
+}
+
+.reasons-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.reason-card {
+  flex: 0 0 82%;
+  scroll-snap-align: center;
+  background: var(--card-surface);
+  border: 1px solid var(--red-border);
+  border-radius: 22px;
+  padding: 22px 20px;
+  box-shadow: var(--shadow-soft);
+  position: relative;
+}
+
+.reason-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--red-soft);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.reason-title {
+  font-weight: 700;
+  color: var(--red-primary);
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+}
+
+.reason-text {
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   PLANOS FUTUROS
+   ========================================================================== */
+.bucket-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bucket-item {
+  background: var(--card-surface);
+  border: 1px solid var(--red-border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--text-main);
+  font-weight: 500;
+  cursor: default;
+  box-shadow: var(--shadow-soft);
+}
+
+/* ==========================================================================
+   VALES DE ANIVERSÁRIO (CUPONS RESGATÁVEIS)
+   ========================================================================== */
+.vouchers-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.voucher-card {
+  background: var(--card-surface);
+  border: 2px dashed var(--red-primary);
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+.voucher-card.redeemed {
+  background: var(--red-soft);
+  border-style: solid;
+  opacity: 0.85;
+}
+
+.voucher-info {
+  flex: 1;
+}
+
+.voucher-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--red-primary);
+  letter-spacing: 1px;
+}
+
+.voucher-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--red-deep);
+  margin: 2px 0 4px;
+}
+
+.voucher-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.voucher-btn {
+  background: var(--red-primary);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.voucher-btn:active {
+  transform: scale(0.95);
+}
+
+.voucher-card.redeemed .voucher-btn {
+  background: var(--red-deep);
+}
+
+/* ==========================================================================
+   CARTA FINAL & RODAPÉ
+   ========================================================================== */
+.letter-card {
+  background: linear-gradient(145deg, #FFFFFF 0%, #FBE4E2 100%);
+  border: 1px solid var(--red-border);
+  border-radius: 26px;
+  padding: 28px 22px;
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+.letter-heart {
+  font-size: 2rem;
+  color: var(--red-primary);
+  margin-bottom: 10px;
+}
+
+.letter-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  color: var(--red-deep);
+  margin-bottom: 14px;
+}
+
+.letter-body {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  text-align: left;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.letter-body p + p {
+  margin-top: 12px;
+}
+
+.letter-signature {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--red-primary);
+  text-align: right;
+}
+
+.footer {
+  text-align: center;
+  padding: 24px 20px 40px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Animação de corações flutuantes */
+.hearts-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 1.4rem;
+  animation: floatUp 3s ease-in forwards;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0.8); opacity: 1; }
+  100% { transform: translateY(-100vh) scale(1.3); opacity: 0; }
+}

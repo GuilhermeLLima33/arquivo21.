@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Feliz Aniversário, Meu Amor ❤️</title>
+  
+  <!-- Fontes elegantes para celular -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Link para o arquivo CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="splash-active">
+  <div id="splash-screen" class="splash-screen" role="status" aria-live="polite">
+    <div class="splash-heart" aria-hidden="true">❤️</div>
+    <h1 class="splash-title">Feliz 20 anos meu amor</h1>
+    <p class="splash-subtitle">Preparando uma surpresa para você...</p>
+    <div class="splash-progress" aria-hidden="true">
+      <div class="splash-progress-fill"></div>
+    </div>
+  </div>
+
+  <!-- Corações flutuantes ao clicar nos vales ou celebrar -->
+  <div id="hearts-container" class="hearts-container"></div>
+
+  <!-- ==========================================
+       1. TELA INICIAL & CONTADOR EM TEMPO REAL
+       ========================================== -->
+  <header class="hero">
+    <span class="badge">Feliz Aniversário • <span id="hero-date">21 de Dezembro</span></span>
+    <h1 class="hero-title">Para o amor da minha vida, <span id="partner-name">Isabela</span></h1>
+    <p class="hero-subtitle">Um pequeno pedaço da nossa história reunido aqui para você lembrar o quanto eu te amo.</p>
+
+    <div class="counter-card">
+      <div class="counter-label">Juntos e colecionando memórias há</div>
+      <div class="counter-grid">
+        <div class="time-box">
+          <span id="years" class="time-number">0</span>
+          <span class="time-unit">Anos</span>
+        </div>
+        <div class="time-box">
+          <span id="days" class="time-number">0</span>
+          <span class="time-unit">Dias</span>
+        </div>
+        <div class="time-box">
+          <span id="hours" class="time-number">00</span>
+          <span class="time-unit">Horas</span>
+        </div>
+        <div class="time-box">
+          <span id="minutes" class="time-number">00</span>
+          <span class="time-unit">Min</span>
+        </div>
+      </div>
+      <div class="seconds-bar">
+        E contando: <strong id="seconds">00</strong> segundos ao seu lado ❤️
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <span>Deslize para reviver nossos momentos</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================
+         2. LINHA DO TEMPO (FOTOS + DESCRIÇÕES)
+         ========================================== -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-tag">Nossa Jornada</span>
+        <h2 class="section-title">Momentos Inesquecíveis</h2>
+        <p class="section-desc">Cada dia ao seu lado se torna o meu favorito.</p>
+      </div>
+
+      <div class="timeline">
+        
+        <!-- MOMENTO 1 -->
+        <article class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="memory-card">
+            <div class="memory-meta">
+              <span class="memory-date">16/07/2024</span>
+              <span class="memory-place">📍 Minha casa</span>
+            </div>
+            
+            <div class="photo-carousel">
+              <div class="photo-viewer">
+                <div class="photo-track" aria-label="Fotos do momento 1" tabindex="0">
+                  <img class="photo-slide" src="img/img1Carrossel1.jpeg" alt="Foto 1 do momento 1" loading="lazy" decoding="async">
+                  <img class="photo-slide" src="img/img2Carrossel1.jpeg" alt="Foto 2 do momento 1" loading="lazy" decoding="async">
+                  <img class="photo-slide" src="img/img3Carrossel1.jpeg" alt="Foto 3 do momento 1" loading="lazy" decoding="async">
+                </div>
+                <button class="photo-arrow photo-prev" type="button" aria-label="Foto anterior do momento 1" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button class="photo-arrow photo-next" type="button" aria-label="Próxima foto do momento 1">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+              <div class="photo-indicators" role="group" aria-label="Selecionar foto do momento 1">
+                <button class="photo-indicator" type="button" aria-label="Exibir foto 1 do momento 1" aria-current="true"></button>
+                <button class="photo-indicator" type="button" aria-label="Exibir foto 2 do momento 1"></button>
+                <button class="photo-indicator" type="button" aria-label="Exibir foto 3 do momento 1"></button>
+              </div>
+            </div>
+
+            <h3 class="memory-title">Nosso primeiro dia 16</h3>
+            <p class="memory-text">Onde tudo oficialmente começou. Foi nesse dia que a nossa história estava apenas começando e eu já tinha certeza de que seríamos muito felizes juntos. Ali, eu conheci uma pessoa que ainda estudava, não trabalhava e nem tinha ideia do que faria na faculdade — e, olhando hoje, eu tenho muito orgulho de ter acompanhado tudo isso de perto.</p>
+          </div>
+        </article>
+
+        <!-- MOMENTO 2 -->
+        <article class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="memory-card">
+            <div class="memory-meta">
+              <span class="memory-date">13/09/2024</span>
+              <span class="memory-place">📍 Cinema Itaquá</span>
+            </div>
+            
+            <div class="photo-carousel">
+              <div class="photo-viewer">
+                <div class="photo-track" aria-label="Fotos do momento 2" tabindex="0">
+                  <img class="photo-slide" src="img/img1Carrossel2.jpeg" alt="Foto 1 do momento 2" loading="lazy" decoding="async">
+                  <img class="photo-slide" src="img/img2Carrossel2.jpeg" alt="Foto 2 do momento 2" loading="lazy" decoding="async">
+                  <img class="photo-slide" src="img/img3Carrossel2.jpeg" alt="Foto 3 do momento 2" loading="lazy" decoding="async">
+                </div>
+                <button class="photo-arrow photo-prev" type="button" aria-label="Foto anterior do momento 2" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button class="photo-arrow photo-next" type="button" aria-label="Próxima foto do momento 2">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+              <div class="photo-indicators" role="group" aria-label="Selecionar foto do momento 2">
+                <button class="photo-indicator" type="button" aria-label="Exibir foto 1 do momento 2" aria-current="true"></button>
+                <button class="photo-indicator" type="button" aria-label="Exibir foto 2 do momento 2"></button>
+                <button class="photo-indicator" type="button" aria-label="Exibir foto 3 do momento 2"></button>
+              </div>
+            </div>
+
+            <h3 class="memory-title">Nossas lindas alianças</h3>
+            <p class="memory-text">Esse dia foi muito especial. Eu nem trabalhava na época e precisei me planejar todo para preparar essa surpresa, e não me arrependo nem um pouco. É algo que está há 2 anos no meu dedo e tenho muito orgulho de saber toda a história por trás desse anel de prata.</p>
+          </div>
+        </article>
+
+        <!-- MOMENTO 3 -->
+        <article class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="memory-card">
+            <div class="memory-meta">
+              <span class="memory-date">2024 e 2025</span>
+              <span class="memory-place">📍 Praia Grande e Bertioga</span>
+            </div>
+            
+            <div class="photo-carousel">
+              <div class="photo-viewer">
+                <div class="photo-track" aria-label="Fotos do momento 3" tabindex="0">
+                  <img class="photo-slide photo-slide--moment-3-photo-1" src="img/img1Carrossel3.jpeg" alt="Foto 1 do momento 3" loading="lazy" decoding="async">
+                  <img class="photo-slide" src="img/img2Carrossel3.jpeg" alt="Foto 2 do momento 3" loading="lazy" decoding="async">
+                  <img class="photo-slide" src="img/img3Carrossel3.jpeg" alt="Foto 3 do momento 3" loading="lazy" decoding="async">
+                </div>
+                <button class="photo-arrow photo-prev" type="button" aria-label="Foto anterior do momento 3" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button class="photo-arrow photo-next" type="button" aria-label="Próxima foto do momento 3">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+              <div class="photo-indicators" role="group" aria-label="Selecionar foto do momento 3">
+                <button class="photo-indicator" type="button" aria-label="Exibir foto 1 do momento 3" aria-current="true"></button>
+                <button class="photo-indicator" type="button" aria-label="Exibir foto 2 do momento 3"></button>
+                <button class="photo-indicator" type="button" aria-label="Exibir foto 3 do momento 3"></button>
+              </div>
+            </div>
+
+            <h3 class="memory-title">Nossas primeiras praias</h3>
+            <p class="memory-text">Acho que não tem um lugar que represente mais a gente do que a praia. Essas foram as primeiras dividindo viagem com sua mãe e seu pai — é o lugar que ficamos o ano todo ansiosos para pisar de novo, onde nos sentimos bem e em paz. Nunca vou enjoar de pegar uma praia com você (o melhor lugar com a melhor pessoa).</p>
+          </div>
+        </article>
+
+        <!-- MOMENTO 4 (Copie e cole este bloco para adicionar mais datas) -->
+        <article class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="memory-card">
+            <div class="memory-meta">
+              <span class="memory-date">20, 21 e 22/12/2025</span>
+              <span class="memory-place">📍 Bertioga</span>
+            </div>
+            
+            <div class="photo-carousel">
+              <div class="photo-viewer">
+                <div class="photo-track" aria-label="Fotos do momento 4" tabindex="0">
+                  <img class="photo-slide photo-slide--moment-4-photo-1" src="img/img1Carrossel4.jpeg" alt="Foto 1 do momento 4" loading="lazy" decoding="async">
+                  <img class="photo-slide" src="img/img2Carrossel4.jpeg" alt="Foto 2 do momento 4" loading="lazy" decoding="async">
+                  <img class="photo-slide" src="img/img3Carrossel4.jpeg" alt="Foto 3 do momento 4" loading="lazy" decoding="async">
+                </div>
+                <button class="photo-arrow photo-prev" type="button" aria-label="Foto anterior do momento 4" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button class="photo-arrow photo-next" type="button" aria-label="Próxima foto do momento 4">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+              <div class="photo-indicators" role="group" aria-label="Selecionar foto do momento 4">
+                <button class="photo-indicator" type="button" aria-label="Exibir foto 1 do momento 4" aria-current="true"></button>
+                <button class="photo-indicator" type="button" aria-label="Exibir foto 2 do momento 4"></button>
+                <button class="photo-indicator" type="button" aria-label="Exibir foto 3 do momento 4"></button>
+              </div>
+            </div>
+
+            <h3 class="memory-title">Nossa primeira viagem</h3>
+            <p class="memory-text">Esse dia ficará marcado na eternidade. Nada explica o quanto fomos felizes nessa viagem: além de comemorar a data tão especial que foi o seu aniversário, estávamos curtindo a praia sozinhos, sem preocupação ou problemas. Esse dia nunca será esquecido.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         3. CARROSSEL: MOTIVOS PELOS QUAIS TE AMO
+         ========================================== -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-tag">Detalhes</span>
+        <h2 class="section-title">Por que eu te amo</h2>
+        <p class="section-desc">Deslize os cartões para o lado 👉</p>
+      </div>
+
+      <div class="reasons-carousel">
+        <div class="reason-card">
+          <div class="reason-number">01</div>
+          <div class="reason-title">Seu cabelo</div>
+          <p class="reason-text">Amo seu cabelo enrolado, as ondinhas do seu cabelo são perfeitas!</p>
+        </div>
+
+        <div class="reason-card">
+          <div class="reason-number">02</div>
+          <div class="reason-title">Seu beijo</div>
+          <p class="reason-text">Um beijo maravilhoso que quero sentir pelo resto da minha vida!</p>
+        </div>
+
+        <div class="reason-card">
+          <div class="reason-number">03</div>
+          <div class="reason-title">Seu olhar</div>
+          <p class="reason-text">Além dele ser maravilhoso, sinto confiança, sinceridade e amor ao olhar para ele!</p>
+        </div>
+
+        <div class="reason-card">
+          <div class="reason-number">04</div>
+          <div class="reason-title">Seu jeito</div>
+          <p class="reason-text">Nunca vou ser o namorado ou marido que fala mal da sua amada, pois amo seu jeito e o seu humor!</p>
+        </div>
+
+        <div class="reason-card">
+          <div class="reason-number">05</div>
+          <div class="reason-title">Seu abraço</div>
+          <p class="reason-text">Quero esse grude para sempre, essa conexão que fortalece o nosso relacionamento!</p>
+        </div>
+
+        <div class="reason-card">
+          <div class="reason-number">06</div>
+          <div class="reason-title">Seu sorriso</div>
+          <p class="reason-text">Seu sorriso é perfeito, e isso define bem o nosso relacionamento, pois eu o vejo com frequência — significando que somos muito felizes!</p>
+        </div>
+
+        <div class="reason-card">
+          <div class="reason-number">07</div>
+          <div class="reason-title">Seu cheiro</div>
+          <p class="reason-text">Seja o seu cheiro natural ou com perfume, está sempre perfeito. Quando eu sinto, parece que sempre estou confortável!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         4. NOSSOS PLANOS & SONHOS (INTERATIVO)
+         ========================================== -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-tag">Futuro</span>
+        <h2 class="section-title">Nossa Lista de Sonhos</h2>
+        <p class="section-desc">Tudo o que ainda vamos realizar juntos.</p>
+      </div>
+
+      <div class="bucket-list" id="bucket-list">
+        <div class="bucket-item">Conquistar nossa casinha</div>
+        <div class="bucket-item">Nosso casamento</div>
+        <div class="bucket-item">Montar nossa família</div>
+        <div class="bucket-item">Viagens internacionais</div>
+        <div class="bucket-item">Conquistar nosso carrinho</div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         5. VALES DE ANIVERSÁRIO (CUPONS CLICÁVEIS)
+         ========================================== -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-tag">Presentes Extras</span>
+        <h2 class="section-title">Seus Vales Especiais</h2>
+        <p class="section-desc">Clique para resgatar!</p>
+      </div>
+
+      <div class="vouchers-grid">
+        <div class="voucher-card" onclick="redeemVoucher(this)">
+          <div class="voucher-info">
+            <span class="voucher-tag">Vale #01</span>
+            <h3 class="voucher-title">Relógio, colar e brinco dourado</h3>
+            <p class="voucher-desc">Para te deixar mais bela do que já é.</p>
+          </div>
+          <button class="voucher-btn">Resgatar</button>
+        </div>
+
+        <div class="voucher-card" onclick="redeemVoucher(this)">
+          <div class="voucher-info">
+            <span class="voucher-tag">Vale #02</span>
+            <h3 class="voucher-title">Dia inteiro no Magic City</h3>
+            <p class="voucher-desc">Direito a diversão o dia inteiro no parque!</p>
+          </div>
+          <button class="voucher-btn">Resgatar</button>
+        </div>
+
+        <div class="voucher-card" onclick="redeemVoucher(this)">
+          <div class="voucher-info">
+            <span class="voucher-tag">Vale #03</span>
+            <h3 class="voucher-title">Passeio surpresa para dois lugares</h3>
+            <p class="voucher-desc">Obs: leve uma roupa confortável.</p>
+          </div>
+          <button class="voucher-btn">Resgatar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         6. CARTA DE ANIVERSÁRIO FINAL
+         ========================================== -->
+    <section class="section">
+      <div class="letter-card">
+        <div class="letter-heart">❤️</div>
+        <h2 class="letter-title">Feliz Aniversário, Meu Amor</h2>
+        <div class="letter-body">
+          <p>Feliz aniversário, meu amor! Os 20 anos chegaram, e desejo que essa fase seja muito gostosa de ser vivida — que venha acompanhada de muitas realizações, felicidades, vitórias, paz e saúde.</p>
+          <p>Obrigado por fazer tão bem para mim e para o nosso relacionamento. Espero estar sempre aqui aplaudindo de perto todas as suas conquistas, porque você merece o mundo. Da escola para a vida ❤️ (eu e você sempre).</p>
+        </div>
+        <div class="letter-signature">
+          Com todo o meu amor,<br>
+          <strong id="sender-name">Guilherme-seu amor</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Feito com ❤️ exclusivamente para você
+  </footer>
+
+  <!-- Link para o arquivo JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
